@@ -173,15 +173,7 @@ KaTeX-rendered Markdown math, while preserving the original HTML table structure
 
 {case2_html_katex}
 
-### Variant D: Current repair strategy
-
-| Left out |  |  | Strain energy function $\\hat{{\\Psi}}^{{\\mathrm{{KAN}}}} = a[(b\\bar{{s}}+1)^2 + c\\cosh(d I_1 + e) + f]^3$ |  |  |
-| --- | --- | --- | --- | --- | --- |
-|  | $a$ [MPa] | $b$ [-] | $c$ [-] | $d$ [-] | $e$, $f$ [-] |
-| Shore 00-10 | 9.6046 | 0.3722 | 0.2392 | 0.0092 | 0.0805, -0.3287 |
-| Shore 00-20 | 6.4998 | 0.3427 | 0.4190 | 0.0100 | 0.0800, -0.6707 |
-
-### Variant E: Old expanded approximation with empty placeholders
+### Variant D: Merged placeholder Markdown strategy
 
 | Left out | Strain energy function $\\hat{{\\Psi}}^{{\\mathrm{{KAN}}}} = a[(b\\bar{{s}}+1)^2 + c\\cosh(d I_1 + e) + f]^3$ |  |  |  |  |
 | --- | --- | --- | --- | --- | --- |
@@ -189,7 +181,7 @@ KaTeX-rendered Markdown math, while preserving the original HTML table structure
 | Shore 00-10 | 9.6046 | 0.3722 | 0.2392 | 0.0092 | 0.0805, -0.3287 |
 | Shore 00-20 | 6.4998 | 0.3427 | 0.4190 | 0.0100 | 0.0800, -0.6707 |
 
-### Variant F: Earlier fallback block
+### Variant E: Earlier fallback block
 
 Table (repaired from HTML)
 
