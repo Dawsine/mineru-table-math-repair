@@ -34,7 +34,16 @@ current preview environment.
 
 <table><tr><td rowspan="2">Left out</td><td colspan="5">Strain energy function $\\hat{\\Psi}^{\\mathrm{KAN}} = a[(b\\bar{s}+1)^2 + c\\cosh(d I_1 + e) + f]^3$</td></tr><tr><td>$a$ [MPa]</td><td>$b$ [-]</td><td>$c$ [-]</td><td>$d$ [-]</td><td>$e$, $f$ [-]</td></tr><tr><td>Shore 00-10</td><td>9.6046</td><td>0.3722</td><td>0.2392</td><td>0.0092</td><td>0.0805, -0.3287</td></tr><tr><td>Shore 00-20</td><td>6.4998</td><td>0.3427</td><td>0.4190</td><td>0.0100</td><td>0.0800, -0.6707</td></tr></table>
 
-### Variant B: Expanded Markdown table approximation
+### Variant B: Current repair strategy
+
+Super header: Strain energy function $\\hat{\\Psi}^{\\mathrm{KAN}} = a[(b\\bar{s}+1)^2 + c\\cosh(d I_1 + e) + f]^3$
+
+| Left out | $a$ [MPa] | $b$ [-] | $c$ [-] | $d$ [-] | $e$, $f$ [-] |
+| --- | --- | --- | --- | --- | --- |
+| Shore 00-10 | 9.6046 | 0.3722 | 0.2392 | 0.0092 | 0.0805, -0.3287 |
+| Shore 00-20 | 6.4998 | 0.3427 | 0.4190 | 0.0100 | 0.0800, -0.6707 |
+
+### Variant C: Old expanded approximation with empty placeholders
 
 | Left out | Strain energy function $\\hat{\\Psi}^{\\mathrm{KAN}} = a[(b\\bar{s}+1)^2 + c\\cosh(d I_1 + e) + f]^3$ |  |  |  |  |
 | --- | --- | --- | --- | --- | --- |
@@ -42,7 +51,7 @@ current preview environment.
 | Shore 00-10 | 9.6046 | 0.3722 | 0.2392 | 0.0092 | 0.0805, -0.3287 |
 | Shore 00-20 | 6.4998 | 0.3427 | 0.4190 | 0.0100 | 0.0800, -0.6707 |
 
-### Variant C: Current fallback block
+### Variant D: Earlier fallback block
 
 Table (repaired from HTML)
 
