@@ -41,3 +41,10 @@
 - 合并表头参数表：对比原始 HTML 表格、展开后的 Markdown 表格近似形式和当前 fallback block。
 
 该实验不修改论文库原文，只用于在当前 VS Code Markdown Preview 环境中直接观察渲染差异。若 Markdown pipe table 中的公式能够正常渲染，而 HTML table 中的公式不能正常渲染，则后续修复器应转向“保留二维表格结构的 Markdown 表格输出”，而不是继续使用列表式 fallback。
+
+基于本次对照实验与后续渲染器迭代，当前结论已经收敛为：
+
+- 简单公式表格应直接输出 Markdown pipe table；
+- 含 `rowspan` / `colspan` 的表格不应退化成列表块，而应先展开成规则矩阵，再输出 pipe table；
+- 若某一组列共享同一个上层合并表头，则应把该公共表头提升为表格上方的 `Super header` 文本，而不是在表内制造一排空白占位列；
+- 这种“超表头提升 + 单层列名”的策略，已经能改善 `abdolazizi_linka_2025_ckan` 一类参数表的结构观感，同时保留公式渲染能力。

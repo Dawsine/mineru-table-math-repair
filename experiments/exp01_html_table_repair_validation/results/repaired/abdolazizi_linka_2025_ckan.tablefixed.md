@@ -405,14 +405,9 @@ Figure 8: Training and validation results for vulcanized rubber. (a) Fitting per
 Mixed principal invariant- and principal stretch-based
 Table (repaired from HTML)
 
-Merged cells were expanded to preserve readability.
-
-Column map:
-- c1 = Strain energy function
-- c2 = $\begin{array} { r } { \hat { \Psi } ^ { \mathrm { K A N } } = \hat { \Psi } _ { I } ^ { \mathrm { K A N } } ( I _ { 1 } , I _ { 2 } ) + \sum _ { \alpha = 1 } ^ { 3 } \hat { \omega } _ { 1 } ^ { \mathrm { K A N } } ( \lambda _ { \alpha } ) } \end{array}$ $\begin{array} { r } { \hat { \Psi } ^ { \mathrm { K A N } } ( I _ { 1 } , I _ { 2 } ) = a ( b I _ { 2 } + 1 ) ^ { 2 } , \quad \hat { \omega } _ { 1 } ^ { \mathrm { K A N } } ( \lambda _ { \alpha } ) = c \left( d \lambda _ { \alpha } + 1 \right) ^ { 3 2 } + e ( f \lambda _ { \alpha } + 1 ) ^ { 1 0 } } \end{array}$
-
-- row 1: c1 = Material parameters ; c2 = a [MPa] d [-] e [MPa] f -]
-- row 2: c1 = Material parameters ; c2 = b [-] c [MPa] 2.8333 $7 . 6 0 3 4 \cdot 1 0 ^ { - 4 } 4 . 9 6 3 3 \cdot 1 0 ^ { - 3 }$
+| Strain energy function / Material parameters | $\begin{array} { r } { \hat { \Psi } ^ { \mathrm { K A N } } = \hat { \Psi } _ { I } ^ { \mathrm { K A N } } ( I _ { 1 } , I _ { 2 } ) + \sum _ { \alpha = 1 } ^ { 3 } \hat { \omega } _ { 1 } ^ { \mathrm { K A N } } ( \lambda _ { \alpha } ) } \end{array}$ $\begin{array} { r } { \hat { \Psi } ^ { \mathrm { K A N } } ( I _ { 1 } , I _ { 2 } ) = a ( b I _ { 2 } + 1 ) ^ { 2 } , \quad \hat { \omega } _ { 1 } ^ { \mathrm { K A N } } ( \lambda _ { \alpha } ) = c \left( d \lambda _ { \alpha } + 1 \right) ^ { 3 2 } + e ( f \lambda _ { \alpha } + 1 ) ^ { 1 0 } } \end{array}$ / a [MPa] d [-] e [MPa] f -] |
+| --- | --- |
+|  | b [-] c [MPa] 2.8333 $7 . 6 0 3 4 \cdot 1 0 ^ { - 4 } 4 . 9 6 3 3 \cdot 1 0 ^ { - 3 }$ |
 
 
 (a)
@@ -420,15 +415,11 @@ Column map:
 Principal stretch-based
 Table (repaired from HTML)
 
-Merged cells were expanded to preserve readability.
+Super header: $\begin{array} { r } { \hat { \Psi } ^ { \mathrm { K A N } } = \sum _ { \alpha = 1 } ^ { 3 } \hat { \omega } _ { 1 } ^ { \mathrm { K A N } } ( \lambda _ { \alpha } ) + \sum _ { \alpha = 1 } ^ { 3 } \hat { \omega } _ { - 1 } ^ { \mathrm { K A N } } ( \lambda _ { \alpha } ^ { - 1 } ) } \end{array}$ $\hat { \omega } _ { 1 } ^ { \mathrm { K A N } } ( \lambda _ { \alpha } ) = a ( b \lambda _ { \alpha } + 1 ) ^ { 3 0 } + c ( d \lambda _ { \alpha } + 1 ) ^ { 5 } , \quad \hat { \omega } _ { - 1 } ^ { \mathrm { K A N } } ( \lambda _ { \alpha } ^ { - 1 } ) = e ( f \lambda _ { \alpha } ^ { - 1 } + 1 ) ^ { 1 5 }$
 
-Column map:
-- c1 = Strain energy function
-- c2-c5 = $\begin{array} { r } { \hat { \Psi } ^ { \mathrm { K A N } } = \sum _ { \alpha = 1 } ^ { 3 } \hat { \omega } _ { 1 } ^ { \mathrm { K A N } } ( \lambda _ { \alpha } ) + \sum _ { \alpha = 1 } ^ { 3 } \hat { \omega } _ { - 1 } ^ { \mathrm { K A N } } ( \lambda _ { \alpha } ^ { - 1 } ) } \end{array}$ $\hat { \omega } _ { 1 } ^ { \mathrm { K A N } } ( \lambda _ { \alpha } ) = a ( b \lambda _ { \alpha } + 1 ) ^ { 3 0 } + c ( d \lambda _ { \alpha } + 1 ) ^ { 5 } , \quad \hat { \omega } _ { - 1 } ^ { \mathrm { K A N } } ( \lambda _ { \alpha } ^ { - 1 } ) = e ( f \lambda _ { \alpha } ^ { - 1 } + 1 ) ^ { 1 5 }$
-
-- row 1: c1 = Strain energy function ; c2 = - ; c3 = - ; c4 = - ; c5 = -
-- row 2: c1 = Material parameters ; c2 = a [MPa] ; c3 = b [-] ; c4 = c [MPa] d [-] ; c5 = e [MPa] f [-]
-- row 3: c1 = Material parameters ; c2 = 0.0006 ; c3 = 0.0441 ; c4 = 1.1489 0.0736 ; c5 = 0.3981 0.0067
+| Strain energy function / Material parameters | a [MPa] | b [-] | c [MPa] d [-] | e [MPa] f [-] |
+| --- | --- | --- | --- | --- |
+|  | 0.0006 | 0.0441 | 1.1489 0.0736 | 0.3981 0.0067 |
 
 
 (b)
@@ -436,14 +427,11 @@ Column map:
 Modified invariant-based
 Table (repaired from HTML)
 
-Merged cells were expanded to preserve readability.
+Super header: $\hat { \Psi } ^ { \mathrm { K A N } } ( \iota _ { 1 } , \iota _ { 2 } )$ = $a \left( b \iota _ { 2 } + 1 \right) ^ { 2 } - c \mathrm { a t a n } \left( d ( - e \iota _ { 1 } - 1 ) ^ { 3 } + f \right)$
 
-Column map:
-- c1 = Strain energy function
-- c2-c7 = $\hat { \Psi } ^ { \mathrm { K A N } } ( \iota _ { 1 } , \iota _ { 2 } )$ = $a \left( b \iota _ { 2 } + 1 \right) ^ { 2 } - c \mathrm { a t a n } \left( d ( - e \iota _ { 1 } - 1 ) ^ { 3 } + f \right)$
-
-- row 1: c1 = Material parameters ; c2 = a [MPa] ; c3 = b [MPa] ; c4 = c [MPa] ; c5 = d [MPa] ; c6 = e [-] ; c7 = f -]
-- row 2: c1 = Material parameters ; c2 = 2.1873 ; c3 = 0.0868 ; c4 = 1024.9 ; c5 = 1.3653 ; c6 = 0.4019 ; c7 = 65.423
+| Strain energy function / Material parameters | a [MPa] | b [MPa] | c [MPa] | d [MPa] | e [-] | f -] |
+| --- | --- | --- | --- | --- | --- | --- |
+|  | 2.1873 | 0.0868 | 1024.9 | 1.3653 | 0.4019 | 65.423 |
 
 
 (c)
@@ -451,14 +439,11 @@ Column map:
 Principal invariant-based
 Table (repaired from HTML)
 
-Merged cells were expanded to preserve readability.
+Super header: $\hat { \Psi } ^ { \mathrm { K A N } } ( I _ { 1 } , I _ { 2 } ) = a \left( b I _ { 1 } + c I _ { 2 } + 1 \right) ^ { 3 } + d \exp ( e I _ { 1 } )$
 
-Column map:
-- c1 = Strain energy function
-- c2-c6 = $\hat { \Psi } ^ { \mathrm { K A N } } ( I _ { 1 } , I _ { 2 } ) = a \left( b I _ { 1 } + c I _ { 2 } + 1 \right) ^ { 3 } + d \exp ( e I _ { 1 } )$
-
-- row 1: c1 = Material parameters ; c2 = a [MPa] ; c3 = b [-] ; c4 = c [] ; c5 = d [MPa] ; c6 = e [-]
-- row 2: c1 = - ; c2 = 468.37 ; c3 = 1.1034 · 10−4 ; c4 = 2.2632 · 10-6 ; c5 = 0.0362 ; c6 = 0.0774
+| Strain energy function / Material parameters | a [MPa] | b [-] | c [] | d [MPa] | e [-] |
+| --- | --- | --- | --- | --- | --- |
+|  | 468.37 | 1.1034 · 10−4 | 2.2632 · 10-6 | 0.0362 | 0.0774 |
 
 
 (d)  
@@ -478,14 +463,11 @@ To demonstrate how the CKAN framework can handle complex biological tissues with
 
 Table (repaired from HTML)
 
-Merged cells were expanded to preserve readability.
+Super header: ¯KAN = ∑β=1 ∞KAN(λα) + ∑Σα=1∼KAN(λ−1) $\hat { \omega } _ { 1 } ^ { \mathrm { K A N } } ( \lambda _ { \alpha } ) = a ( b \lambda _ { \alpha } - 1 ) ^ { 4 } ,$ $\hat { \omega } _ { - 1 } ^ { \mathrm { K A N } } ( \lambda _ { \alpha } ^ { - 1 } ) = c \exp ( d \lambda _ { \alpha } ^ { - 1 } )$
 
-Column map:
-- c1 = Strain energy function
-- c2-c3 = ¯KAN = ∑β=1 ∞KAN(λα) + ∑Σα=1∼KAN(λ−1) $\hat { \omega } _ { 1 } ^ { \mathrm { K A N } } ( \lambda _ { \alpha } ) = a ( b \lambda _ { \alpha } - 1 ) ^ { 4 } ,$ $\hat { \omega } _ { - 1 } ^ { \mathrm { K A N } } ( \lambda _ { \alpha } ^ { - 1 } ) = c \exp ( d \lambda _ { \alpha } ^ { - 1 } )$
-
-- row 1: c1 = Material parameters ; c2 = a [MPa] ; c3 = b [-] c [MPa] d [-]
-- row 2: c1 = Material parameters ; c2 = 104.0147 0.9639 ; c3 = 14.4781 0.1410
+| Strain energy function / Material parameters | a [MPa] | b [-] c [MPa] d [-] |
+| --- | --- | --- |
+|  | 104.0147 0.9639 | 14.4781 0.1410 |
 
 
 (b) Discovered strain energy function and material parameters.
@@ -572,17 +554,14 @@ Figure 13: CKAN architectures obtained during the leave-one-out cross-validation
 
 Table (repaired from HTML)
 
-Merged cells were expanded to preserve readability.
+Super header: Strain energy function $\hat { \Psi } ^ { \mathrm { K A N } } = a \left[ \left( b \bar { s } + 1 \right) ^ { 2 } + c \cosh \left( d I _ { 1 } + e \right) + f \right] ^ { 3 }$
 
-Column map:
-- c1 = Left out
-- c2-c6 = Strain energy function $\hat { \Psi } ^ { \mathrm { K A N } } = a \left[ \left( b \bar { s } + 1 \right) ^ { 2 } + c \cosh \left( d I _ { 1 } + e \right) + f \right] ^ { 3 }$
-
-- row 1: c1 = Left out ; c2 = a [MPa] ; c3 = b [-] ; c4 = Material parameters c [-] ; c5 = d [-] ; c6 = e [-] f [-]
-- row 2: c1 = Shore 00-10 ; c2 = 9.6046 ; c3 = 0.3722 ; c4 = 0.2392 ; c5 = 0.0092 ; c6 = 0.0805 -0.3287
-- row 3: c1 = Shore 00-20 ; c2 = 6.4998 ; c3 = 0.3427 ; c4 = 0.4190 ; c5 = 0.0100 0.0800 ; c6 = -0.6707
-- row 4: c1 = Shore 00-30 ; c2 = 6.4998 ; c3 = 0.3427 ; c4 = 0.4190 ; c5 = 0.0100 ; c6 = 0.0800 -0.6707
-- row 5: c1 = Shore 00-50 ; c2 = 5.4116 ; c3 = 0.4997 ; c4 = 0.1585 ; c5 = 0.0131 ; c6 = 0.1045 -0.1422
+| Left out | a [MPa] | b [-] | Material parameters c [-] | d [-] | e [-] f [-] |
+| --- | --- | --- | --- | --- | --- |
+| Shore 00-10 | 9.6046 | 0.3722 | 0.2392 | 0.0092 | 0.0805 -0.3287 |
+| Shore 00-20 | 6.4998 | 0.3427 | 0.4190 | 0.0100 0.0800 | -0.6707 |
+| Shore 00-30 | 6.4998 | 0.3427 | 0.4190 | 0.0100 | 0.0800 -0.6707 |
+| Shore 00-50 | 5.4116 | 0.4997 | 0.1585 | 0.0131 | 0.1045 -0.1422 |
 
 
 <a id="table-2"></a>
@@ -1072,15 +1051,9 @@ Figure E.3: Principal invariant-based CKAN for rubber. (a) Fitting performance o
 
 Table (repaired from HTML)
 
-Merged cells were expanded to preserve readability.
-
-Column map:
-- c1 = Strain energy function
-- c2 = $\begin{array} { r } { \hat { \Psi } ^ { \mathrm { K A N } } = \sum _ { \alpha = 1 } ^ { 3 } \hat { \omega } _ { 1 } ^ { \mathrm { K A N } } ( \lambda _ { \alpha } ) + \sum _ { \alpha = 1 } ^ { 3 } \hat { \omega } _ { - 1 } ^ { \mathrm { K A N } } ( \lambda _ { \alpha } ^ { - 1 } ) } \end{array}$ $\hat { \omega } _ { 1 } ^ { \mathrm { K A N } } ( \lambda _ { \alpha } ) = 0 , \quad \hat { \omega } _ { - 1 } ^ { \mathrm { K A N } } ( \lambda _ { \alpha } ^ { - 1 } ) = a ( \lambda _ { \alpha } ^ { - 1 } + b ) ^ { 1 8 }$
-- c3 = col3
-
-- row 1: c1 = Material parameters ; c2 = a [MPa] b [-] ; c3 = ![](images/e4af60f795d5871d1062b55f27f2d07dc5aa4040665eb0d31b1a7d07de31ed03.jpg)
-- row 2: c1 = Material parameters ; c2 = 0.01872 -0.04393 ; c3 = ![](images/e4af60f795d5871d1062b55f27f2d07dc5aa4040665eb0d31b1a7d07de31ed03.jpg)
+| Strain energy function / Material parameters | $\begin{array} { r } { \hat { \Psi } ^ { \mathrm { K A N } } = \sum _ { \alpha = 1 } ^ { 3 } \hat { \omega } _ { 1 } ^ { \mathrm { K A N } } ( \lambda _ { \alpha } ) + \sum _ { \alpha = 1 } ^ { 3 } \hat { \omega } _ { - 1 } ^ { \mathrm { K A N } } ( \lambda _ { \alpha } ^ { - 1 } ) } \end{array}$ $\hat { \omega } _ { 1 } ^ { \mathrm { K A N } } ( \lambda _ { \alpha } ) = 0 , \quad \hat { \omega } _ { - 1 } ^ { \mathrm { K A N } } ( \lambda _ { \alpha } ^ { - 1 } ) = a ( \lambda _ { \alpha } ^ { - 1 } + b ) ^ { 1 8 }$ / a [MPa] b [-] | ![](images/e4af60f795d5871d1062b55f27f2d07dc5aa4040665eb0d31b1a7d07de31ed03.jpg) |
+| --- | --- | --- |
+|  | 0.01872 -0.04393 |  |
 
 
 (b) Discovered strain energy function and material parameters.
@@ -1098,14 +1071,11 @@ Figure F.1: Results of the one-term principal stretch-based CKAN. (a) simultaneo
 
 Table (repaired from HTML)
 
-Merged cells were expanded to preserve readability.
+Super header: $\hat { \Psi } ^ { \mathrm { K A N } } ( I _ { 2 } ) = a ( b I _ { 2 } - 1 ) ^ { 2 4 }$
 
-Column map:
-- c1 = Strain energy function
-- c2-c3 = $\hat { \Psi } ^ { \mathrm { K A N } } ( I _ { 2 } ) = a ( b I _ { 2 } - 1 ) ^ { 2 4 }$
-
-- row 1: c1 = Material parameters ; c2 = $a \ [ \mathrm { M P a } ]$ ; c3 = b [-]
-- row 2: c1 = Material parameters ; c2 = $4 . 2 6 0 7 7 \cdot 1 0 ^ { 8 }$ ; c3 = 0.45586
+| Strain energy function / Material parameters | $a \ [ \mathrm { M P a } ]$ | b [-] |
+| --- | --- | --- |
+|  | $4 . 2 6 0 7 7 \cdot 1 0 ^ { 8 }$ | 0.45586 |
 
 
 (b) Discovered strain energy function and material parameters.
@@ -1126,14 +1096,9 @@ Modified invariant-based
 
 Table (repaired from HTML)
 
-Merged cells were expanded to preserve readability.
-
-Column map:
-- c1 = Strain energy function
-- c2 = $\hat { \Psi } ^ { \mathrm { K A N } } ( \iota _ { 2 } ) = a ( \iota _ { 2 } + b ) ^ { 2 3 }$
-
-- row 1: c1 = Material parameters ; c2 = a [MPa] b [-]
-- row 2: c1 = Material parameters ; c2 = $7 . 2 7 5 2 3 \cdot 1 0 ^ { 2 2 }$ $- 0 . 9 1 5 4 0 1 2 8$
+| Strain energy function / Material parameters | $\hat { \Psi } ^ { \mathrm { K A N } } ( \iota _ { 2 } ) = a ( \iota _ { 2 } + b ) ^ { 2 3 }$ / a [MPa] b [-] |
+| --- | --- |
+|  | $7 . 2 7 5 2 3 \cdot 1 0 ^ { 2 2 }$ $- 0 . 9 1 5 4 0 1 2 8$ |
 
 
 (b) Discovered strain energy function and material parameters.

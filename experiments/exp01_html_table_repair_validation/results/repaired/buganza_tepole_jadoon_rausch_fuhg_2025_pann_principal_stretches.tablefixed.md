@@ -99,14 +99,11 @@ Table 1: Studied deformation modes with relevant output
 
 Table (repaired from HTML)
 
-Column map:
-- c1 = Type
-- c2 = Deformation
-- c3 = Relevant experimental output
-
-- row 1: c1 = Uniaxial tension (UT) ; c2 = F = [λ 0 0 / 0 1/√λ 0 / 0 0 1/√λ] ; c3 = σ1 = -λ2 ∂ψ/∂λ2 + λ1 ∂ψ/∂λ1
-- row 2: c1 = Equibiaxial tension (ET) ; c2 = F = [λ 0 0 / 0 λ 0 / 0 0 1/λ2] ; c3 = σ1 = σ2 = -λ3 ∂ψ/∂λ3 + λ1 ∂ψ/∂λ1
-- row 3: c1 = Pure shear stress (PS) ; c2 = F = [λ 0 0 / 0 1 0 / 0 0 1/λ] ; c3 = σ1 = -λ3 ∂ψ/∂λ3 + λ1 ∂ψ/∂λ1 / σ2 = -λ3 ∂ψ/∂λ3 + λ2 ∂ψ/∂λ2
+| Type | Deformation | Relevant experimental output |
+| --- | --- | --- |
+| Uniaxial tension (UT) | F = [λ 0 0 / 0 1/√λ 0 / 0 0 1/√λ] | σ1 = -λ2 ∂ψ/∂λ2 + λ1 ∂ψ/∂λ1 |
+| Equibiaxial tension (ET) | F = [λ 0 0 / 0 λ 0 / 0 0 1/λ2] | σ1 = σ2 = -λ3 ∂ψ/∂λ3 + λ1 ∂ψ/∂λ1 |
+| Pure shear stress (PS) | F = [λ 0 0 / 0 1 0 / 0 0 1/λ] | σ1 = -λ3 ∂ψ/∂λ3 + λ1 ∂ψ/∂λ1 / σ2 = -λ3 ∂ψ/∂λ3 + λ2 ∂ψ/∂λ2 |
 
 
 An example of a compressible Ogden model is

@@ -19,6 +19,7 @@ class ExpandedCell:
     rowspan: int
     colspan: int
     is_header: bool
+    is_anchor: bool
 
 
 def normalize_cell_text(raw_text: str) -> str:
@@ -58,7 +59,15 @@ def parse_html_table(table_html: str) -> tuple[list[list[ExpandedCell]], bool]:
             nonlocal column_index
             while column_index in active_rowspans:
                 carried_cell, remaining = active_rowspans[column_index]
-                row.append(carried_cell)
+                row.append(
+                    ExpandedCell(
+                        text="",
+                        rowspan=carried_cell.rowspan,
+                        colspan=carried_cell.colspan,
+                        is_header=carried_cell.is_header,
+                        is_anchor=False,
+                    )
+                )
                 if remaining <= 1:
                     del active_rowspans[column_index]
                 else:
@@ -77,11 +86,23 @@ def parse_html_table(table_html: str) -> tuple[list[list[ExpandedCell]], bool]:
                 rowspan=rowspan,
                 colspan=colspan,
                 is_header=raw_cell.name.lower() == "th",
+                is_anchor=True,
             )
-            for span_offset in range(colspan):
-                row.append(cell)
+            row.append(cell)
+            for span_offset in range(1, colspan):
+                row.append(
+                    ExpandedCell(
+                        text="",
+                        rowspan=rowspan,
+                        colspan=colspan,
+                        is_header=cell.is_header,
+                        is_anchor=False,
+                    )
+                )
                 if rowspan > 1:
                     active_rowspans[column_index + span_offset] = (cell, rowspan - 1)
+            if rowspan > 1:
+                active_rowspans[column_index] = (cell, rowspan - 1)
             column_index += colspan
 
         fill_active_spans()
@@ -91,7 +112,13 @@ def parse_html_table(table_html: str) -> tuple[list[list[ExpandedCell]], bool]:
     for row in rows:
         if len(row) < column_count:
             row.extend(
-                ExpandedCell(text="", rowspan=1, colspan=1, is_header=False)
+                ExpandedCell(
+                    text="",
+                    rowspan=1,
+                    colspan=1,
+                    is_header=False,
+                    is_anchor=True,
+                )
                 for _ in range(column_count - len(row))
             )
     return rows, has_merged_cells
@@ -116,10 +143,14 @@ def escape_pipe(text: str) -> str:
     return text.replace("|", "\\|").strip()
 
 
+def normalize_pipe_cell_text(text: str) -> str:
+    return escape_pipe(text.replace("\n", " / "))
+
+
 def make_header_names(row: list[ExpandedCell]) -> list[str]:
     headers: list[str] = []
     for index, cell in enumerate(row, start=1):
-        value = escape_pipe(cell.text)
+        value = normalize_pipe_cell_text(cell.text)
         headers.append(value or f"col{index}")
     return headers
 
@@ -134,52 +165,80 @@ def render_pipe_table(rows: list[list[ExpandedCell]]) -> str:
         "| " + " | ".join(separator) + " |",
     ]
     for row in rows[1:]:
-        values = [escape_pipe(cell.text) for cell in row]
+        values = [normalize_pipe_cell_text(cell.text) for cell in row]
         lines.append("| " + " | ".join(values) + " |")
     return "\n".join(lines)
 
 
-def summarize_column_headers(headers: list[str]) -> list[str]:
-    if not headers:
-        return []
-    summaries: list[str] = []
-    group_start = 0
-    while group_start < len(headers):
-        group_end = group_start
-        while group_end + 1 < len(headers) and headers[group_end + 1] == headers[group_start]:
-            group_end += 1
-        if group_start == group_end:
-            label = f"c{group_start + 1}"
-        else:
-            label = f"c{group_start + 1}-c{group_end + 1}"
-        summaries.append(f"{label} = {headers[group_start] or '-'}")
-        group_start = group_end + 1
-    return summaries
+def is_numeric_like(text: str) -> bool:
+    candidate = text.strip().replace(",", "")
+    if not candidate:
+        return False
+    return bool(re.fullmatch(r"[-+]?(?:\d+(?:\.\d+)?|\.\d+)(?:[eE][-+]?\d+)?", candidate))
 
 
-def render_fallback_table(rows: list[list[ExpandedCell]], has_merged_cells: bool) -> str:
-    header_row = rows[0] if rows else []
-    headers = make_header_names(header_row) if header_row else []
+def infer_header_row_count(rows: list[list[ExpandedCell]], has_merged_cells: bool) -> int:
+    if not rows:
+        return 0
+    if not has_merged_cells:
+        return 1
+    threshold = max(2, len(rows[0]) // 3)
+    for row_index, row in enumerate(rows):
+        numeric_count = sum(1 for cell in row if is_numeric_like(cell.text))
+        if numeric_count >= threshold:
+            return max(1, row_index)
+    return min(2, len(rows))
+
+
+def effective_header_text(row: list[ExpandedCell], column_index: int) -> str:
+    cell = row[column_index]
+    if cell.text:
+        return cell.text
+    for left_index in range(column_index - 1, -1, -1):
+        candidate = row[left_index]
+        if candidate.is_anchor and candidate.text and left_index + candidate.colspan > column_index:
+            return candidate.text
+    return ""
+
+
+def render_flattened_pipe_table(rows: list[list[ExpandedCell]], has_merged_cells: bool) -> str:
+    header_row_count = infer_header_row_count(rows, has_merged_cells)
+    column_count = max((len(row) for row in rows), default=0)
+    header_parts_by_column: list[list[str]] = []
+    for column_index in range(column_count):
+        parts: list[str] = []
+        for row_index in range(header_row_count):
+            text = normalize_pipe_cell_text(effective_header_text(rows[row_index], column_index))
+            if text and (not parts or parts[-1] != text):
+                parts.append(text)
+        header_parts_by_column.append(parts)
+
     lines = [
         "Table (repaired from HTML)",
         "",
     ]
-    if has_merged_cells:
-        lines.append("Merged cells were expanded to preserve readability.")
-        lines.append("")
-    if headers:
-        lines.append("Column map:")
-        for header_summary in summarize_column_headers(headers):
-            lines.append(f"- {header_summary}")
-        lines.append("")
-    for row_index, row in enumerate(rows[1:] if len(rows) > 1 else rows, start=1):
-        parts = []
-        for column_index, cell in enumerate(row, start=1):
-            label = f"c{column_index}"
-            value = cell.text or "-"
-            value = value.replace("\n", " / ")
-            parts.append(f"{label} = {value}")
-        lines.append(f"- row {row_index}: " + " ; ".join(parts))
+
+    if column_count >= 3:
+        tail_parts = header_parts_by_column[1:]
+        if tail_parts and all(len(parts) >= 2 for parts in tail_parts):
+            common_prefix = tail_parts[0][0]
+            if common_prefix and all(parts[0] == common_prefix for parts in tail_parts):
+                lines.append(f"Super header: {common_prefix}")
+                lines.append("")
+                for parts in tail_parts:
+                    del parts[0]
+
+    headers = [" / ".join(parts) or f"col{column_index + 1}" for column_index, parts in enumerate(header_parts_by_column)]
+
+    lines.extend(
+        [
+            "| " + " | ".join(headers) + " |",
+            "| " + " | ".join(["---"] * column_count) + " |",
+        ]
+    )
+    for row in rows[header_row_count:]:
+        values = [normalize_pipe_cell_text(cell.text) for cell in row]
+        lines.append("| " + " | ".join(values) + " |")
     return "\n".join(lines)
 
 
@@ -191,8 +250,8 @@ def render_table(table_html: str, table_index: int) -> tuple[str, TableRenderRep
         rendered = render_pipe_table(rows)
         mode = "pipe_table"
     else:
-        rendered = render_fallback_table(rows, has_merged_cells)
-        mode = "fallback_block"
+        rendered = render_flattened_pipe_table(rows, has_merged_cells)
+        mode = "flattened_pipe_table"
     report = TableRenderReport(
         index=table_index,
         mode=mode,
