@@ -242,6 +242,42 @@ def render_flattened_pipe_table(rows: list[list[ExpandedCell]], has_merged_cells
     return "\n".join(lines)
 
 
+def build_placeholder_row(row: list[ExpandedCell]) -> list[str]:
+    rendered = [""] * len(row)
+    for column_index, cell in enumerate(row):
+        if not cell.is_anchor or not cell.text:
+            continue
+        target_index = column_index
+        if cell.colspan > 1:
+            target_index = min(len(row) - 1, column_index + cell.colspan // 2)
+        rendered[target_index] = normalize_pipe_cell_text(cell.text)
+    return rendered
+
+
+def render_placeholder_pipe_table(rows: list[list[ExpandedCell]], has_merged_cells: bool) -> str:
+    header_row_count = infer_header_row_count(rows, has_merged_cells)
+    rendered_rows: list[list[str]] = []
+    for row_index, row in enumerate(rows):
+        if row_index < header_row_count:
+            rendered_rows.append(build_placeholder_row(row))
+        else:
+            rendered_rows.append([normalize_pipe_cell_text(cell.text) for cell in row])
+
+    column_count = max((len(row) for row in rendered_rows), default=0)
+    if column_count == 0:
+        return "Table (repaired from HTML)"
+
+    lines = [
+        "Table (repaired from HTML)",
+        "",
+        "| " + " | ".join(rendered_rows[0]) + " |",
+        "| " + " | ".join(["---"] * column_count) + " |",
+    ]
+    for row in rendered_rows[1:]:
+        lines.append("| " + " | ".join(row) + " |")
+    return "\n".join(lines)
+
+
 def render_table(table_html: str, table_index: int) -> tuple[str, TableRenderReport]:
     rows, has_merged_cells = parse_html_table(table_html)
     row_count = len(rows)
@@ -249,6 +285,9 @@ def render_table(table_html: str, table_index: int) -> tuple[str, TableRenderRep
     if is_simple_pipe_table(rows, has_merged_cells):
         rendered = render_pipe_table(rows)
         mode = "pipe_table"
+    elif has_merged_cells:
+        rendered = render_placeholder_pipe_table(rows, has_merged_cells)
+        mode = "placeholder_pipe_table"
     else:
         rendered = render_flattened_pipe_table(rows, has_merged_cells)
         mode = "flattened_pipe_table"

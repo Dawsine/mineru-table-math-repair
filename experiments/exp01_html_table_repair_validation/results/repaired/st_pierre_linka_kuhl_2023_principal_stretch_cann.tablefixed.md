@@ -228,8 +228,9 @@ Table 1 Cortex, basal ganglia, corona radiata, and corpus callosum tested in ten
 
 Table (repaired from HTML)
 
-| cortex tension n = 15 / λ [-] | cortex tension n = 15 / P11[kPa] | cortex compression n = 17 / λ [-] | cortex compression n = 17 / P11[kPa] | cortex shear n = 35 / γ [-] | cortex shear n = 35 / P12[kPa] | basal ganglia tension n = 15 / λ [-] | basal ganglia tension n = 15 / P11[kPa] | basal ganglia compression n = 15 / λ [-] | basal ganglia compression n = 15 / P11[kPa] | basal ganglia shear n = 29 / γ [-] | basal ganglia shear n = 29 / P12[kPa] |
+|  | cortex tension n = 15 |  | cortex compression n = 17 |  | cortex shear n = 35 |  | basal ganglia tension n = 15 |  | basal ganglia compression n = 15 |  | basal ganglia shear n = 29 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| λ [-] | P11[kPa] | λ [-] | P11[kPa] | γ [-] | P12[kPa] | λ [-] | P11[kPa] | λ [-] | P11[kPa] | γ [-] | P12[kPa] |
 | 1.0000 | 0.0000 | 1.0000 | 0.0000 | 0.0000 | 0.0000 | 1.0000 | 0.0000 | 1.0000 | 0.0000 | 0.0000 | 0.0000 |
 | 1.0063 | 0.0251 | 0.9938 | -0.0308 | 0.0125 | 0.0147 | 1.0063 | 0.0149 | 0.9938 | -0.0174 | 0.0125 | 0.0070 |
 | 1.0125 | 0.0462 | 0.9875 | -0.0659 | 0.0250 | 0.0294 | 1.0125 | 0.0251 | 0.9875 | -0.0358 | 0.0250 | 0.0140 |

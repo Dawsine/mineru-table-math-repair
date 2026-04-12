@@ -416,8 +416,10 @@ The authors acknowledge support from the National Science Foundation (NSF), Unit
 Cauchy stress data for rubber and brain cortex under various deformation modes. Rubber is tested in uniaxial tension (ut), equibiaxial tension (bt), and pure shear (ps), with stress in MPa (Treloar, 1944) Brain cortex is tested in uniaxial tension (ut), uniaxial compression (uc), and simple shear (ss), with stress in kPa (Budday et al., 2017).
 Table (repaired from HTML)
 
-| Rubber (MPa) / ut / $\lambda _ { 1 }$ | Rubber (MPa) / $\sigma _ { 1 1 }$ | Rubber (MPa) / bt / $\lambda _ { 1 }$ | Rubber (MPa) / bt / $\sigma _ { 1 1 }$ | Rubber (MPa) / ps / $\lambda _ { 1 }$ | Rubber (MPa) / ps / $\sigma _ { 1 1 }$ | Brain cortex (kPa) / ut / $\lambda _ { 1 }$ | Brain cortex (kPa) / ut / $\sigma _ { 1 1 }$ | Brain cortex (kPa) / uc / $\lambda _ { 1 }$ | Brain cortex (kPa) / uc / $\sigma _ { 1 1 }$ | Brain cortex (kPa) / SS / γ | Brain cortex (kPa) / SS / σ12 |
+|  |  |  | Rubber (MPa) |  |  |  |  |  | Brain cortex (kPa) |  |  |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| ut |  |  | bt |  | ps |  | ut |  | uc |  | SS |
+| $\lambda _ { 1 }$ | $\sigma _ { 1 1 }$ | $\lambda _ { 1 }$ | $\sigma _ { 1 1 }$ | $\lambda _ { 1 }$ | $\sigma _ { 1 1 }$ | $\lambda _ { 1 }$ | $\sigma _ { 1 1 }$ | $\lambda _ { 1 }$ | $\sigma _ { 1 1 }$ | γ | σ12 |
 | 1.00 | 0.00 | 1.00 | 0.00 | 1.00 | 0.00 | 1.00 | 0.00 | 1.00 | 0.00 | 0.00 | 0.00 |
 | 1.13 | 0.15 | 1.08 | 0.17 | 1.05 | 0.07 | 1.01 | 0.03 | 0.99 | -0.03 | 0.01 | 0.01 |
 | 1.41 | 0.47 | 1.15 | 0.26 | 1.13 | 0.18 | 1.01 | 0.05 | 0.98 | -0.08 | 0.03 | 0.03 |

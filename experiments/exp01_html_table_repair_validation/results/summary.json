@@ -1,6 +1,6 @@
 {
   "experiment": "exp01_html_table_repair_validation",
-  "runtime_seconds": 0.037,
+  "runtime_seconds": 0.038,
   "sample_count": 4,
   "reports": [
     {
@@ -11,42 +11,42 @@
       "table_reports": [
         {
           "index": 1,
-          "mode": "flattened_pipe_table",
+          "mode": "placeholder_pipe_table",
           "row_count": 3,
           "column_count": 2,
           "has_merged_cells": true
         },
         {
           "index": 2,
-          "mode": "flattened_pipe_table",
+          "mode": "placeholder_pipe_table",
           "row_count": 4,
           "column_count": 5,
           "has_merged_cells": true
         },
         {
           "index": 3,
-          "mode": "flattened_pipe_table",
+          "mode": "placeholder_pipe_table",
           "row_count": 3,
           "column_count": 7,
           "has_merged_cells": true
         },
         {
           "index": 4,
-          "mode": "flattened_pipe_table",
+          "mode": "placeholder_pipe_table",
           "row_count": 3,
           "column_count": 6,
           "has_merged_cells": true
         },
         {
           "index": 5,
-          "mode": "flattened_pipe_table",
+          "mode": "placeholder_pipe_table",
           "row_count": 3,
           "column_count": 3,
           "has_merged_cells": true
         },
         {
           "index": 6,
-          "mode": "flattened_pipe_table",
+          "mode": "placeholder_pipe_table",
           "row_count": 6,
           "column_count": 6,
           "has_merged_cells": true
@@ -60,21 +60,21 @@
         },
         {
           "index": 8,
-          "mode": "flattened_pipe_table",
+          "mode": "placeholder_pipe_table",
           "row_count": 3,
           "column_count": 3,
           "has_merged_cells": true
         },
         {
           "index": 9,
-          "mode": "flattened_pipe_table",
+          "mode": "placeholder_pipe_table",
           "row_count": 3,
           "column_count": 3,
           "has_merged_cells": true
         },
         {
           "index": 10,
-          "mode": "flattened_pipe_table",
+          "mode": "placeholder_pipe_table",
           "row_count": 3,
           "column_count": 2,
           "has_merged_cells": true
@@ -89,7 +89,7 @@
       "table_reports": [
         {
           "index": 1,
-          "mode": "flattened_pipe_table",
+          "mode": "placeholder_pipe_table",
           "row_count": 38,
           "column_count": 12,
           "has_merged_cells": true
@@ -146,7 +146,7 @@
         },
         {
           "index": 5,
-          "mode": "flattened_pipe_table",
+          "mode": "placeholder_pipe_table",
           "row_count": 18,
           "column_count": 12,
           "has_merged_cells": true
