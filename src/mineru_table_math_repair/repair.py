@@ -1,16 +1,23 @@
 from __future__ import annotations
 
 import json
+import os
 import re
+import subprocess
 from dataclasses import dataclass
+from functools import lru_cache
 from pathlib import Path
 
 from bs4 import BeautifulSoup
+from bs4 import NavigableString
 from markdownify import markdownify as html_to_markdown
 
 from .models import RepairReport, TableRenderReport
 
 TABLE_BLOCK_RE = re.compile(r"<table\b.*?</table>", flags=re.IGNORECASE | re.DOTALL)
+INLINE_MATH_RE = re.compile(r"(?<!\\)\$(?!\$)(.*?)(?<!\\)\$(?!\$)", flags=re.DOTALL)
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+KATEX_CSS_PATH = PROJECT_ROOT / "node_modules" / "katex" / "dist" / "katex.min.css"
 
 
 @dataclass(slots=True)
@@ -278,6 +285,80 @@ def render_placeholder_pipe_table(rows: list[list[ExpandedCell]], has_merged_cel
     return "\n".join(lines)
 
 
+@lru_cache(maxsize=2048)
+def render_katex_formula(latex: str) -> str:
+    script = """
+const katex = require('./node_modules/katex/dist/katex.js');
+const input = process.argv[1];
+process.stdout.write(katex.renderToString(input, {throwOnError: false, output: 'htmlAndMathml'}));
+"""
+    result = subprocess.run(
+        ["node", "-e", script, "--", latex],
+        cwd=PROJECT_ROOT,
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    return result.stdout
+
+
+def replace_inline_math_in_text(text: str) -> str | None:
+    if "$" not in text:
+        return None
+
+    parts: list[str] = []
+    cursor = 0
+    replaced = False
+    for match in INLINE_MATH_RE.finditer(text):
+        parts.append(text[cursor : match.start()])
+        latex = match.group(1).strip()
+        try:
+            parts.append(render_katex_formula(latex))
+        except (subprocess.CalledProcessError, FileNotFoundError):
+            parts.append(f"${latex}$")
+        cursor = match.end()
+        replaced = True
+    if not replaced:
+        return None
+    parts.append(text[cursor:])
+    return "".join(parts)
+
+
+def render_katex_html_table(table_html: str) -> str:
+    soup = BeautifulSoup(table_html, "lxml")
+    table = soup.find("table")
+    if table is None:
+        return table_html
+
+    text_nodes = list(table.find_all(string=True))
+    for text_node in text_nodes:
+        if not isinstance(text_node, NavigableString):
+            continue
+        replacement_html = replace_inline_math_in_text(str(text_node))
+        if replacement_html is None:
+            continue
+        fragment = BeautifulSoup(replacement_html, "html.parser")
+        text_node.replace_with(*fragment.contents)
+    return str(table)
+
+
+def make_katex_css_href(output_path: Path | None) -> str:
+    if output_path is None:
+        return KATEX_CSS_PATH.as_posix()
+    relative_path = os.path.relpath(KATEX_CSS_PATH, start=output_path.parent)
+    return Path(relative_path).as_posix()
+
+
+def inject_katex_css_link(markdown_text: str, css_href: str) -> str:
+    if "katex.min.css" in markdown_text:
+        return markdown_text
+
+    link = f'<link rel="stylesheet" href="{css_href}">'
+    if markdown_text.startswith("[TOC]"):
+        return markdown_text.replace("[TOC]", f"[TOC]\n\n{link}", 1)
+    return f"{link}\n\n{markdown_text}"
+
+
 def render_table(table_html: str, table_index: int) -> tuple[str, TableRenderReport]:
     rows, has_merged_cells = parse_html_table(table_html)
     row_count = len(rows)
@@ -286,8 +367,8 @@ def render_table(table_html: str, table_index: int) -> tuple[str, TableRenderRep
         rendered = render_pipe_table(rows)
         mode = "pipe_table"
     elif has_merged_cells:
-        rendered = render_placeholder_pipe_table(rows, has_merged_cells)
-        mode = "placeholder_pipe_table"
+        rendered = render_katex_html_table(table_html)
+        mode = "html_katex_table"
     else:
         rendered = render_flattened_pipe_table(rows, has_merged_cells)
         mode = "flattened_pipe_table"
@@ -301,7 +382,11 @@ def render_table(table_html: str, table_index: int) -> tuple[str, TableRenderRep
     return rendered, report
 
 
-def repair_markdown_text(markdown_text: str, source_path: str = "<memory>") -> tuple[str, RepairReport]:
+def repair_markdown_text(
+    markdown_text: str,
+    source_path: str = "<memory>",
+    katex_css_href: str | None = None,
+) -> tuple[str, RepairReport]:
     report = RepairReport(source_path=source_path)
     matches = list(TABLE_BLOCK_RE.finditer(markdown_text))
     report.html_table_count = len(matches)
@@ -320,6 +405,8 @@ def repair_markdown_text(markdown_text: str, source_path: str = "<memory>") -> t
     repaired_parts.append(markdown_text[cursor:])
     report.replaced_table_count = len(report.table_reports)
     repaired_text = "".join(repaired_parts)
+    if any(item.mode == "html_katex_table" for item in report.table_reports):
+        repaired_text = inject_katex_css_link(repaired_text, katex_css_href or make_katex_css_href(None))
     repaired_text = re.sub(r"\n{4,}", "\n\n\n", repaired_text)
     return repaired_text, report
 
@@ -340,11 +427,12 @@ def repair_markdown_file(
     in_place: bool = False,
 ) -> RepairReport:
     source_path = source_path.resolve()
+    output_path = derive_output_path(source_path, output_dir, suffix, in_place)
     repaired_text, report = repair_markdown_text(
         source_path.read_text(encoding="utf-8"),
         source_path=str(source_path),
+        katex_css_href=make_katex_css_href(output_path),
     )
-    output_path = derive_output_path(source_path, output_dir, suffix, in_place)
     output_path.write_text(repaired_text, encoding="utf-8")
     report.output_path = str(output_path)
     return report
