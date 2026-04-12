@@ -1,0 +1,20 @@
+{
+  "experiment": {
+    "name": "exp02_markdown_render_probe",
+    "theory_model": "Renderer behavior probe for formulas inside HTML tables and Markdown tables",
+    "purpose": "Compare how the current preview stack handles identical formula-bearing tables across different markup forms",
+    "comparison": [
+      "Original HTML table emitted by MinerU",
+      "Markdown pipe table with inline math",
+      "Expanded Markdown approximation for merged-cell tables"
+    ],
+    "figure_plan": [
+      "No figures",
+      "Use a single probe Markdown file for direct preview comparison"
+    ],
+    "pass_criteria": [
+      "The probe file is generated successfully",
+      "Each variant is isolated in its own section for direct visual comparison"
+    ]
+  }
+}

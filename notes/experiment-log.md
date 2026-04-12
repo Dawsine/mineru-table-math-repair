@@ -28,3 +28,16 @@
 - 对复杂合并单元格表格，fallback 仍然是保守退化表示，不会自动恢复真正的二维排版语义；
 - 个别参数列仍存在抽取阶段就已混杂在一起的文本，例如 `0.0805 -0.3287` 这类相邻参数尚未自动拆分；
 - 该工具目前优先解决“可渲染”问题，还没有进入公式语义纠错阶段。
+
+## 对话2（2026-04-12）：Markdown 表格内公式渲染对照
+
+> **问：** 试一下
+
+**答：**
+
+为了区分“Markdown 表格是否能渲染公式”和“HTML 表格是否阻断公式渲染”，新增 `exp02_markdown_render_probe`。该实验生成一个单独的 `render_probe.md`，包含两类代表性样本：
+
+- 简单三列表格：对比原始 HTML 表格和 Markdown pipe table。
+- 合并表头参数表：对比原始 HTML 表格、展开后的 Markdown 表格近似形式和当前 fallback block。
+
+该实验不修改论文库原文，只用于在当前 VS Code Markdown Preview 环境中直接观察渲染差异。若 Markdown pipe table 中的公式能够正常渲染，而 HTML table 中的公式不能正常渲染，则后续修复器应转向“保留二维表格结构的 Markdown 表格输出”，而不是继续使用列表式 fallback。
