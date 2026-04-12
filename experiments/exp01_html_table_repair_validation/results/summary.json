@@ -1,0 +1,200 @@
+{
+  "experiment": "exp01_html_table_repair_validation",
+  "runtime_seconds": 0.033,
+  "sample_count": 4,
+  "reports": [
+    {
+      "source_path": "/Users/dawsine/Project/HyperElas/Papers/library/01-cann/abdolazizi_linka_2025_ckan/mineru/abdolazizi_linka_2025_ckan.md",
+      "output_path": "/Users/dawsine/Project/Tools/mineru-table-math-repair/experiments/exp01_html_table_repair_validation/results/repaired/abdolazizi_linka_2025_ckan.tablefixed.md",
+      "html_table_count": 10,
+      "replaced_table_count": 10,
+      "table_reports": [
+        {
+          "index": 1,
+          "mode": "fallback_block",
+          "row_count": 3,
+          "column_count": 2,
+          "has_merged_cells": true
+        },
+        {
+          "index": 2,
+          "mode": "fallback_block",
+          "row_count": 4,
+          "column_count": 5,
+          "has_merged_cells": true
+        },
+        {
+          "index": 3,
+          "mode": "fallback_block",
+          "row_count": 3,
+          "column_count": 7,
+          "has_merged_cells": true
+        },
+        {
+          "index": 4,
+          "mode": "fallback_block",
+          "row_count": 3,
+          "column_count": 6,
+          "has_merged_cells": true
+        },
+        {
+          "index": 5,
+          "mode": "fallback_block",
+          "row_count": 3,
+          "column_count": 3,
+          "has_merged_cells": true
+        },
+        {
+          "index": 6,
+          "mode": "fallback_block",
+          "row_count": 6,
+          "column_count": 6,
+          "has_merged_cells": true
+        },
+        {
+          "index": 7,
+          "mode": "pipe_table",
+          "row_count": 4,
+          "column_count": 3,
+          "has_merged_cells": false
+        },
+        {
+          "index": 8,
+          "mode": "fallback_block",
+          "row_count": 3,
+          "column_count": 3,
+          "has_merged_cells": true
+        },
+        {
+          "index": 9,
+          "mode": "fallback_block",
+          "row_count": 3,
+          "column_count": 3,
+          "has_merged_cells": true
+        },
+        {
+          "index": 10,
+          "mode": "fallback_block",
+          "row_count": 3,
+          "column_count": 2,
+          "has_merged_cells": true
+        }
+      ]
+    },
+    {
+      "source_path": "/Users/dawsine/Project/HyperElas/Papers/library/01-cann/st_pierre_linka_kuhl_2023_principal_stretch_cann/mineru/st_pierre_linka_kuhl_2023_principal_stretch_cann.md",
+      "output_path": "/Users/dawsine/Project/Tools/mineru-table-math-repair/experiments/exp01_html_table_repair_validation/results/repaired/st_pierre_linka_kuhl_2023_principal_stretch_cann.tablefixed.md",
+      "html_table_count": 3,
+      "replaced_table_count": 3,
+      "table_reports": [
+        {
+          "index": 1,
+          "mode": "fallback_block",
+          "row_count": 38,
+          "column_count": 12,
+          "has_merged_cells": true
+        },
+        {
+          "index": 2,
+          "mode": "fallback_block",
+          "row_count": 25,
+          "column_count": 5,
+          "has_merged_cells": false
+        },
+        {
+          "index": 3,
+          "mode": "fallback_block",
+          "row_count": 13,
+          "column_count": 8,
+          "has_merged_cells": false
+        }
+      ]
+    },
+    {
+      "source_path": "/Users/dawsine/Project/HyperElas/Papers/library/01-cann/martonova_goriely_kuhl_2026_generalized_invariants_cnn/mineru/martonova_goriely_kuhl_2026_generalized_invariants_cnn.md",
+      "output_path": "/Users/dawsine/Project/Tools/mineru-table-math-repair/experiments/exp01_html_table_repair_validation/results/repaired/martonova_goriely_kuhl_2026_generalized_invariants_cnn.tablefixed.md",
+      "html_table_count": 7,
+      "replaced_table_count": 7,
+      "table_reports": [
+        {
+          "index": 1,
+          "mode": "pipe_table",
+          "row_count": 5,
+          "column_count": 6,
+          "has_merged_cells": false
+        },
+        {
+          "index": 2,
+          "mode": "pipe_table",
+          "row_count": 8,
+          "column_count": 5,
+          "has_merged_cells": false
+        },
+        {
+          "index": 3,
+          "mode": "pipe_table",
+          "row_count": 13,
+          "column_count": 7,
+          "has_merged_cells": false
+        },
+        {
+          "index": 4,
+          "mode": "pipe_table",
+          "row_count": 14,
+          "column_count": 7,
+          "has_merged_cells": false
+        },
+        {
+          "index": 5,
+          "mode": "fallback_block",
+          "row_count": 18,
+          "column_count": 12,
+          "has_merged_cells": true
+        },
+        {
+          "index": 6,
+          "mode": "pipe_table",
+          "row_count": 7,
+          "column_count": 8,
+          "has_merged_cells": false
+        },
+        {
+          "index": 7,
+          "mode": "pipe_table",
+          "row_count": 7,
+          "column_count": 8,
+          "has_merged_cells": false
+        }
+      ]
+    },
+    {
+      "source_path": "/Users/dawsine/Project/HyperElas/Papers/library/02-pann-polyconvex/buganza_tepole_jadoon_rausch_fuhg_2025_pann_principal_stretches/mineru/buganza_tepole_jadoon_rausch_fuhg_2025_pann_principal_stretches.md",
+      "output_path": "/Users/dawsine/Project/Tools/mineru-table-math-repair/experiments/exp01_html_table_repair_validation/results/repaired/buganza_tepole_jadoon_rausch_fuhg_2025_pann_principal_stretches.tablefixed.md",
+      "html_table_count": 3,
+      "replaced_table_count": 3,
+      "table_reports": [
+        {
+          "index": 1,
+          "mode": "fallback_block",
+          "row_count": 4,
+          "column_count": 3,
+          "has_merged_cells": false
+        },
+        {
+          "index": 2,
+          "mode": "pipe_table",
+          "row_count": 11,
+          "column_count": 8,
+          "has_merged_cells": false
+        },
+        {
+          "index": 3,
+          "mode": "pipe_table",
+          "row_count": 11,
+          "column_count": 7,
+          "has_merged_cells": false
+        }
+      ]
+    }
+  ]
+}

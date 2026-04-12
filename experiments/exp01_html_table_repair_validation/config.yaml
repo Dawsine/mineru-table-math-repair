@@ -1,0 +1,27 @@
+{
+  "experiment": {
+    "name": "exp01_html_table_repair_validation",
+    "theory_model": "HTML table repair for MinerU Markdown with math-bearing cells",
+    "purpose": "Validate that HTML tables can be replaced by renderable Markdown sidecar outputs",
+    "comparison": [
+      "Simple HTML tables without merged cells",
+      "Formula-heavy tables with multiline cells",
+      "Tables with rowspan or colspan"
+    ],
+    "figure_plan": [
+      "No figures in the first validation pass",
+      "Inspect repaired Markdown files and JSON summary"
+    ],
+    "pass_criteria": [
+      "Representative repaired outputs contain no raw <table> blocks",
+      "Simple tables become Markdown pipe tables",
+      "Complex tables degrade into readable non-HTML blocks"
+    ]
+  },
+  "samples": [
+    "/Users/dawsine/Project/HyperElas/Papers/library/01-cann/abdolazizi_linka_2025_ckan/mineru/abdolazizi_linka_2025_ckan.md",
+    "/Users/dawsine/Project/HyperElas/Papers/library/01-cann/st_pierre_linka_kuhl_2023_principal_stretch_cann/mineru/st_pierre_linka_kuhl_2023_principal_stretch_cann.md",
+    "/Users/dawsine/Project/HyperElas/Papers/library/01-cann/martonova_goriely_kuhl_2026_generalized_invariants_cnn/mineru/martonova_goriely_kuhl_2026_generalized_invariants_cnn.md",
+    "/Users/dawsine/Project/HyperElas/Papers/library/02-pann-polyconvex/buganza_tepole_jadoon_rausch_fuhg_2025_pann_principal_stretches/mineru/buganza_tepole_jadoon_rausch_fuhg_2025_pann_principal_stretches.md"
+  ]
+}
