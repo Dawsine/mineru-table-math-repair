@@ -13,3 +13,4 @@
 - `notes/discussion.md`：问题诊断、结构性结论、后续修复策略。
 - `notes/experiment-log.md`：样本验证运行记录与结果摘要。
 - `notes/planning/2026-04-12-tool-bootstrap.md`：本轮实现计划与执行摘要。
+- `notes/planning/2026-04-14-repo-rename-release-positioning.md`：仓库重命名与公开发布定位调整计划。

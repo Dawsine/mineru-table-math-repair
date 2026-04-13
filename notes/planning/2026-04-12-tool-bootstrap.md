@@ -31,7 +31,7 @@
 
 ### 执行结果摘要（2026-04-12）
 
-- 已在 `Tools/mineru-table-math-repair` 下完成通用工具骨架。
+- 已在 `Tools/mineru-postprocess` 下完成通用工具骨架。
 - 已实现首版 repair CLI，支持扫描 Markdown、解析 HTML 表格、输出 sidecar 修复文件与 JSON 摘要。
 - 已建立 `exp01_html_table_repair_validation`，对 4 篇代表性 HyperElas 样本完成验证。
 - 验证结果为：共替换 23 个 HTML 表格块，repaired 输出中未再检测到 `<table>` 标签。

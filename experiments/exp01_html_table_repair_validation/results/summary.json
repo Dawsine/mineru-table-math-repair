@@ -5,7 +5,7 @@
   "reports": [
     {
       "source_path": "/Users/dawsine/Project/HyperElas/Papers/library/01-cann/abdolazizi_linka_2025_ckan/mineru/abdolazizi_linka_2025_ckan.md",
-      "output_path": "/Users/dawsine/Project/Tools/mineru-table-math-repair/experiments/exp01_html_table_repair_validation/results/repaired/abdolazizi_linka_2025_ckan.tablefixed.md",
+      "output_path": "/Users/dawsine/Project/Tools/mineru-postprocess/experiments/exp01_html_table_repair_validation/results/repaired/abdolazizi_linka_2025_ckan.tablefixed.md",
       "html_table_count": 10,
       "replaced_table_count": 10,
       "table_reports": [
@@ -83,7 +83,7 @@
     },
     {
       "source_path": "/Users/dawsine/Project/HyperElas/Papers/library/01-cann/st_pierre_linka_kuhl_2023_principal_stretch_cann/mineru/st_pierre_linka_kuhl_2023_principal_stretch_cann.md",
-      "output_path": "/Users/dawsine/Project/Tools/mineru-table-math-repair/experiments/exp01_html_table_repair_validation/results/repaired/st_pierre_linka_kuhl_2023_principal_stretch_cann.tablefixed.md",
+      "output_path": "/Users/dawsine/Project/Tools/mineru-postprocess/experiments/exp01_html_table_repair_validation/results/repaired/st_pierre_linka_kuhl_2023_principal_stretch_cann.tablefixed.md",
       "html_table_count": 3,
       "replaced_table_count": 3,
       "table_reports": [
@@ -112,7 +112,7 @@
     },
     {
       "source_path": "/Users/dawsine/Project/HyperElas/Papers/library/01-cann/martonova_goriely_kuhl_2026_generalized_invariants_cnn/mineru/martonova_goriely_kuhl_2026_generalized_invariants_cnn.md",
-      "output_path": "/Users/dawsine/Project/Tools/mineru-table-math-repair/experiments/exp01_html_table_repair_validation/results/repaired/martonova_goriely_kuhl_2026_generalized_invariants_cnn.tablefixed.md",
+      "output_path": "/Users/dawsine/Project/Tools/mineru-postprocess/experiments/exp01_html_table_repair_validation/results/repaired/martonova_goriely_kuhl_2026_generalized_invariants_cnn.tablefixed.md",
       "html_table_count": 7,
       "replaced_table_count": 7,
       "table_reports": [
@@ -169,7 +169,7 @@
     },
     {
       "source_path": "/Users/dawsine/Project/HyperElas/Papers/library/02-pann-polyconvex/buganza_tepole_jadoon_rausch_fuhg_2025_pann_principal_stretches/mineru/buganza_tepole_jadoon_rausch_fuhg_2025_pann_principal_stretches.md",
-      "output_path": "/Users/dawsine/Project/Tools/mineru-table-math-repair/experiments/exp01_html_table_repair_validation/results/repaired/buganza_tepole_jadoon_rausch_fuhg_2025_pann_principal_stretches.tablefixed.md",
+      "output_path": "/Users/dawsine/Project/Tools/mineru-postprocess/experiments/exp01_html_table_repair_validation/results/repaired/buganza_tepole_jadoon_rausch_fuhg_2025_pann_principal_stretches.tablefixed.md",
       "html_table_count": 3,
       "replaced_table_count": 3,
       "table_reports": [
